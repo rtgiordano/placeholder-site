@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Something is taking shape · Ryan Giordano</title>
+<meta name="description" content="A new project from Ryan Giordano is taking shape. In the meantime, see his work at rtgiordano.com.">
+<meta property="og:title" content="Something is taking shape">
+<meta property="og:description" content="A new project from Ryan Giordano. In the meantime: rtgiordano.com">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F5F2EC'/%3E%3Crect x='9' y='21' width='14' height='6' rx='1.5' fill='%231E2347'/%3E%3Cpath d='M16 21V11' stroke='%231E2347' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M16 14c0-4 3-6 7-6 0 4-3 6-7 6z' fill='%23B4472B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#F5F2EC; --sand:#EAE4D9; --line:#D6CFC2;
+    --ink:#1E2347; --ink-2:#3A3F5C; --quiet:#6B6A72;
+    --coral:#B4472B; --coral-dark:#8E3720;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{
+    background:var(--ground); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    display:grid; place-items:center; min-height:100svh; padding:2rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  main{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.75rem}
+  .mark{width:148px;height:auto;overflow:visible}
+  .glow{fill:var(--sand);opacity:.7}
+  .block{fill:var(--ink)}
+  .block.b2{fill:var(--ink-2)}
+  .stem{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;
+        stroke-dasharray:60;stroke-dashoffset:60;animation:grow 1.4s .5s cubic-bezier(.4,0,.2,1) forwards}
+  .leaf{transform-box:fill-box;transform:scale(0);animation:unfurl .9s cubic-bezier(.3,1.4,.5,1) forwards}
+  .leaf.l1{fill:var(--coral);transform-origin:0% 100%;animation-delay:1.5s}
+  .leaf.l2{fill:var(--coral-dark);transform-origin:100% 100%;animation-delay:1.8s}
+  .stack .block{opacity:0;transform:translateY(-6px);animation:drop .45s ease-out forwards}
+  .stack .block:nth-child(1){animation-delay:0s}
+  .stack .block:nth-child(2){animation-delay:.15s}
+  .stack .block:nth-child(3){animation-delay:.3s}
+  h1{
+    font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:500;
+    font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.02em;color:var(--ink);
+    opacity:0;animation:fade .8s 2.2s forwards;
+  }
+  p{font-size:.95rem;color:var(--quiet);opacity:0;animation:fade .8s 2.5s forwards}
+  a{color:var(--coral);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+  a:hover,a:focus-visible{color:var(--coral-dark)}
+  a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+  @keyframes grow{to{stroke-dashoffset:0}}
+  @keyframes unfurl{to{transform:scale(1)}}
+  @keyframes drop{to{opacity:1;transform:none}}
+  @keyframes fade{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    .stem,.leaf,.stack .block,h1,p{animation:none;opacity:1;transform:none;stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 120 130" role="img" aria-label="A small sprout growing from a stack of building blocks">
+    <circle class="glow" cx="60" cy="72" r="54"/>
+    <g class="stack">
+      <rect class="block" x="30" y="108" width="60" height="14" rx="3"/>
+      <rect class="block b2" x="38" y="92" width="44" height="14" rx="3"/>
+      <rect class="block" x="46" y="76" width="28" height="14" rx="3"/>
+    </g>
+    <path class="stem" d="M60 76 C60 62 58 52 60 34"/>
+    <path class="leaf l1" d="M60 52 C62 38 74 30 90 30 C88 46 76 54 60 52 Z"/>
+    <path class="leaf l2" d="M59 62 C56 50 46 44 32 45 C34 58 44 64 59 62 Z"/>
+  </svg>
+  <h1>something is taking shape</h1>
+  <p>In the meantime, see what I'm building at <a href="https://rtgiordano.com">rtgiordano.com</a></p>
+</main>
+</body>
+</html>
